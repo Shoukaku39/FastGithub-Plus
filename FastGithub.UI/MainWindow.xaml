@@ -162,5 +162,8 @@
                 </Grid>
             </TabItem>
         </TabControl>
+        <TextBlock Text="间宫酱特别版" FontSize="10" Foreground="Gray" 
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom" 
+                   Margin="0,0,10,10" Opacity="0.6"/>
     </Grid>
 </Window>
