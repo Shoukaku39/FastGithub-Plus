@@ -1,4 +1,4 @@
-﻿<Window x:Class="FastGithub.UI.MainWindow"
+<Window x:Class="FastGithub.UI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -159,6 +159,15 @@
             <TabItem Style="{StaticResource TabItemExWithUnderLineStyle}" Header="问答" Height="40" Width="60" Margin="5 0" FontSize="18">
                 <Grid Background="#f7f7f7">
                     <local:IssuesWebbrowser/>
+                </Grid>
+            </TabItem>
+            
+            <TabItem Style="{StaticResource TabItemExWithUnderLineStyle}" Header="设置" Height="40" Width="60" Margin="5 0" FontSize="18">
+                <Grid Background="#f7f7f7">
+                    <StackPanel Margin="20" VerticalAlignment="Top">
+                        <CheckBox x:Name="chkStartup" Content="开机自启动" Margin="0 10 0 0" FontSize="14"/>
+                        <CheckBox x:Name="chkSilentStartup" Content="静默启动（仅在开机自启动时生效）" Margin="20 10 0 0" FontSize="14" IsEnabled="False"/>
+                    </StackPanel>
                 </Grid>
             </TabItem>
         </TabControl>

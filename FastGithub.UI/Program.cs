@@ -2,6 +2,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
@@ -12,7 +13,7 @@ namespace FastGithub.UI
     {
         private const string MUTEX_NAME = "Global\\FastGithub.UI";
         private const string MAIN_WINDOWS = "MainWindow.xaml";
-        private const string FASTGITHUB_PATH = "fastgithub.exe";
+        private static readonly string FASTGITHUB_PATH = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "fastgithub.exe");
 
         [STAThread]
         static void Main(string[] args)
@@ -29,7 +30,17 @@ namespace FastGithub.UI
             SetWebBrowserVersion();
 
             var app = new Application();
-            app.StartupUri = new Uri(MAIN_WINDOWS, UriKind.Relative);
+            app.Startup += (sender, e) =>
+            {
+                var mainWindow = new MainWindow();
+                // 检查是否为静默启动
+                var isSilent = args != null && args.Contains("--silent");
+                if (!isSilent)
+                {
+                    mainWindow.Show();
+                }
+                app.MainWindow = mainWindow;
+            };
             app.Run();
         }
 
