@@ -2,7 +2,14 @@
 
 ## 项目简介
 
-本项目是一个基于 FastGithub 的自用分支版本。在原项目的基础上新增了对 AO3 (Archive of Our Own) 和 Pixiv 的访问支持。
+本项目是一个基于 FastGithub 的自用分支版本。在原项目的基础上新增了更多站点的访问支持。
+
+## 目前支持的站点
+
+- AO3（存疑）
+- Pixiv
+- Discord
+- GitHub
 
 ## 项目渊源与代码传递关系
 
