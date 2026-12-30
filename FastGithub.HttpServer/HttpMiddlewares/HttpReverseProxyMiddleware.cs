@@ -5,6 +5,8 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
+using System.Text.Json;
+using HttpVersionPolicy = System.Net.Http.HttpVersionPolicy;
 using System.Threading.Tasks;
 using Yarp.ReverseProxy.Forwarder;
 
@@ -16,6 +18,11 @@ namespace FastGithub.HttpServer.HttpMiddlewares
     sealed class HttpReverseProxyMiddleware
     {
         private static readonly DomainConfig defaultDomainConfig = new() { TlsSni = true };
+        private static readonly ForwarderRequestConfig http3RequestConfig = new()
+        {
+            Version = HttpVersion.Version30,
+            VersionPolicy = HttpVersionPolicy.RequestVersionExact,
+        };
 
         private readonly IHttpForwarder httpForwarder;
         private readonly IHttpClientFactory httpClientFactory;
@@ -52,7 +59,8 @@ namespace FastGithub.HttpServer.HttpMiddlewares
                 var scheme = context.Request.Scheme;
                 var destinationPrefix = GetDestinationPrefix(scheme, host, domainConfig.Destination);
                 var httpClient = httpClientFactory.CreateHttpClient(host.Host, domainConfig);
-                var error = await httpForwarder.SendAsync(context, destinationPrefix, httpClient, ForwarderRequestConfig.Empty, HttpTransformer.Empty);
+                var requestConfig = domainConfig.UseHttp3 ? http3RequestConfig : ForwarderRequestConfig.Empty;
+                var error = await httpForwarder.SendAsync(context, destinationPrefix, httpClient, requestConfig, HttpTransformer.Empty);
                 await HandleErrorAsync(context, error);
             }
             else
@@ -130,11 +138,14 @@ namespace FastGithub.HttpServer.HttpMiddlewares
                 return;
             }
 
-            await context.Response.WriteAsJsonAsync(new
-            {
-                error = error.ToString(),
-                message = context.GetForwarderErrorFeature()?.Exception?.Message
-            });
+            context.Response.StatusCode = StatusCodes.Status502BadGateway;
+            context.Response.ContentType = "application/json; charset=utf-8";
+            using var writer = new Utf8JsonWriter(context.Response.Body);
+            writer.WriteStartObject();
+            writer.WriteString("error", error.ToString());
+            writer.WriteString("message", context.GetForwarderErrorFeature()?.Exception?.Message);
+            writer.WriteEndObject();
+            await writer.FlushAsync();
         }
     }
 }

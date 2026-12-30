@@ -4,12 +4,19 @@
 
 本项目是一个基于 FastGithub 的自用分支版本。在原项目的基础上新增了更多站点的访问支持。
 
+## 运行环境
+
+- 编译项目需要 .NET 10 SDK，核心项目目标框架为 `net10.0`，Windows 托盘界面仍使用 `.NET Framework 4.5`。
+- 回源 HTTP/3 使用 .NET 10 原生 `SocketsHttpHandler` 和系统 MsQuic，无需额外安装 QUIC 库；当前系统不支持 QUIC 或连接失败时会自动回退 TCP。
+- 配置项 `UseHttp3` 开启后，HTTP/3 请求使用原始域名作为 SNI 并严格校验服务器证书，同时不使用系统代理。
+
 ## 目前支持的站点
 
-- AO3（存疑）
+- AO3
 - Pixiv
 - Discord
 - GitHub
+- Hugging Face（不完全支持）
 
 ## 项目渊源与代码传递关系
 

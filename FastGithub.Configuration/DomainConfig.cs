@@ -30,6 +30,17 @@ namespace FastGithub.Configuration
         public IPAddress? IPAddress { get; init; }
 
         /// <summary>
+        /// 使用的候选ip地址，配置后不再动态解析该域名
+        /// </summary>
+        public IPAddress[] IPAddresses { get; init; } = Array.Empty<IPAddress>();
+
+        /// <summary>
+        /// 是否优先使用HTTP/3回源
+        /// HTTP/3使用原始域名作为SNI并校验服务器证书
+        /// </summary>
+        public bool UseHttp3 { get; init; }
+
+        /// <summary>
         /// 请求超时时长
         /// </summary>
         public TimeSpan? Timeout { get; init; }

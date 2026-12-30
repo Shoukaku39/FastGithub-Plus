@@ -91,6 +91,8 @@ namespace FastGithub
         /// </summary>
         /// <param name="builder"></param>
         [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(Dictionary<string, DomainConfig>))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(IDictionary<string, DomainConfig>))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(AppOptions))]
         public static void ConfigureServices(this WebApplicationBuilder builder)
         {
             var services = builder.Services;
